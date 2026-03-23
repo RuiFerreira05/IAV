@@ -5,31 +5,21 @@ using UnityEngine;
 public class Chunk : MonoBehaviour
 {
     public int chunkSize = 16;
-
     public float densityThreshold = -0.3f;
-
     public float scale = 0.05f;
     public int octaves = 4;
-
     public int noiseOffsetX = 0;
     public int noiseOffsetY = 0;
     public int noiseOffsetZ = 0;
     public float offsetScale = 1;
-
     public int stoneHeight = 2;
-
     public Block[,,] chunkData;
     public Material chunkMaterial;
-
     public WorldManager3D worldManager;
-
     public bool drawn = false;
-
     public float caveScale = 0.1f;
     public float caveThreshold = 0.65f;
-
     public float heightNoiseExponent = 1.5f;
-
     public float seaLevel = 4f;
     public float maxHeight = 40f;
     public float detailAmplitude = 1.5f;
@@ -45,8 +35,6 @@ public class Chunk : MonoBehaviour
         InitializeChunk();
     }
 
-    // Chunk.cs
-    // Chunk.cs — replace HasSolidNeighbour
     bool HasSolidNeighbour(int x, int y, int z)
     {
         if (x >= 0 && x < chunkSize &&
@@ -54,7 +42,7 @@ public class Chunk : MonoBehaviour
             z >= 0 && z < chunkSize)
             return chunkData[x, y, z].isSolid;
 
-        // Out of bounds — look up the neighboring chunk
+        // Out of bounds ï¿½ look up the neighboring chunk
         Vector3Int thisCoord = new Vector3Int(
             (int)transform.position.x / chunkSize,
             (int)transform.position.y / chunkSize,

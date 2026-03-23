@@ -56,7 +56,7 @@ public class Block
         Vector2 uv10 = lbc + new Vector2(1f, 0f) / 16; // inferior-direito
         Vector2 uv01 = lbc + new Vector2(0f, 1f) / 16; // superior-esquerdo
         Vector2 uv11 = lbc + new Vector2(1f, 1f) / 16; // superior-direito
-        
+
         return new[] { uv11, uv01, uv00, uv10 };
     }
 
@@ -76,7 +76,7 @@ public class Block
 
         // 4. Adicionar vértices e UVs às listas
         vertices.AddRange(faceVertices);
-        
+
         uvs.AddRange(GetUVs(face, this.type));
 
         // 5. Adicionar triângulos COM OFFSET (vertexIndex + ...)

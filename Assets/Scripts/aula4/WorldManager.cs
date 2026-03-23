@@ -3,23 +3,21 @@ using System.Collections.Generic;
 using UnityEngine;
 public class WorldManager : MonoBehaviour
 {
-    [Header("Referências")]
+    [Header("Referï¿½ncias")]
     public Transform player;
     public GameObject chunkPrefab;
     public Material chunkMaterial;
-    [Header("Configuração")]
+
+    [Header("Configuraï¿½ï¿½o")]
     public int renderDistance = 3;
     public int chunkSize = 16;
     public int chunksPerFrame = 2;
     private Dictionary<Vector2Int, GameObject> activeChunks = new();
     private Vector2Int lastPlayerChunk = new Vector2Int(int.MinValue, int.MinValue);
-
     private Coroutine buildRoutine;
-
     private int noiseOffsetX_random;
     private int noiseOffsetY_random;
     private int noiseOffsetZ_random;
-
     public int gridSize = 5;
 
     void Start()
@@ -45,9 +43,9 @@ public class WorldManager : MonoBehaviour
             // Cancelar a coroutine anterior (se ainda estiver a correr)
             if (buildRoutine != null)
                 StopCoroutine(buildRoutine);
-            // Remover chunks fora do range (isto continua síncrono)
+            // Remover chunks fora do range (isto continua sï¿½ncrono)
             RemoveDistantChunks(current);
-            // Lançar nova coroutine para gerar os novos
+            // Lanï¿½ar nova coroutine para gerar os novos
             buildRoutine = StartCoroutine(BuildChunks(GetNeededChunks(current)));
         }
     }
@@ -101,10 +99,10 @@ public class WorldManager : MonoBehaviour
     {
         // TODO: 1. Construir HashSet<Vector2Int> com os chunks necessarios
         // (todos os (cx,cz) dentro de renderDistance do centro)
-        // TODO: 2. Remover chunks que já não são necessarios
-        // Atenção: não modificar o Dictionary enquanto se itera!
-        // Sugestão: recolher as chaves a remover numa lista separada
-        // TODO: 3. Spawnar os chunks de 'needed' que ainda não existem
+        // TODO: 2. Remover chunks que jï¿½ nï¿½o sï¿½o necessarios
+        // Atenï¿½ï¿½o: nï¿½o modificar o Dictionary enquanto se itera!
+        // Sugestï¿½o: recolher as chaves a remover numa lista separada
+        // TODO: 3. Spawnar os chunks de 'needed' que ainda nï¿½o existem
 
         HashSet<Vector2Int> needed = new();
         for (int dx = -renderDistance; dx <= renderDistance; dx++)
@@ -142,7 +140,7 @@ public class WorldManager : MonoBehaviour
 
     void SpawnChunk(Vector2Int coord)
     {
-        // TODO: Calcular posição world: coord * chunkSize
+        // TODO: Calcular posiï¿½ï¿½o world: coord * chunkSize
         // TODO: Instantiate do prefab, obter Chunk, chamar Initialize
         // TODO: Registar no Dictionary activeChunks
 
@@ -176,7 +174,7 @@ public class WorldManager : MonoBehaviour
                 SpawnChunk(coord);
                 count++;
                 if (count % chunksPerFrame == 0)
-                    yield return null; // pausa até ao próximo frame
+                    yield return null; // pausa atï¿½ ao prï¿½ximo frame
             }
         }
 
